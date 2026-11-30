@@ -1,0 +1,24 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "tags": "tags",
+    "categories": "multitext",
+    "topic": "text",
+    "versions": "multitext",
+    "docs_checked": "date",
+    "created": "date",
+    "updated": "date",
+    "status": "text",
+    "understanding": "number",
+    "review_count": "number",
+    "interval": "number",
+    "last_reviewed": "date",
+    "next_review": "date",
+    "last_score": "number",
+    "sources": "multitext",
+    "quiz": "text",
+    "note": "text",
+    "weak_points": "multitext",
+    "weak_count": "number"
+  }
+}

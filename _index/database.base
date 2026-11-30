@@ -1,0 +1,58 @@
+filters:
+  and:
+    - list(note.categories).contains("database")
+properties:
+  note.topic:
+    displayName: 소분류
+  note.categories:
+    displayName: 카테고리
+  note.understanding:
+    displayName: 이해도
+  note.status:
+    displayName: 상태
+  note.next_review:
+    displayName: 다음 복습
+  note.versions:
+    displayName: 기준 버전
+  note.review_count:
+    displayName: 복습 횟수
+views:
+  - type: table
+    name: 전체
+    groupBy:
+      property: topic
+      direction: ASC
+    order:
+      - file.name
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review
+  - type: table
+    name: 다른 카테고리에서 연결
+    filters:
+      and:
+        - '!file.inFolder("database")'
+    order:
+      - file.name
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review
+  - type: table
+    name: 복습 예정
+    filters:
+      and:
+        - note.next_review <= today()
+    order:
+      - file.name
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review

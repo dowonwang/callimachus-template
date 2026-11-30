@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: recategorize-cors
+expected_outcome: |
+  CORS 노트가 security/web-security/CORS.md로 이동하고 categories 첫 값이 security(보조 network), topic이 web-security로 바뀌며, 퀴즈 파일도 _quiz/security/web-security/CORS.quiz.md로 함께 이동하고 quiz/note 링크가 새 경로로 갱신되며, 다른 노트의 [[CORS]] 링크는 그대로 동작하고 scripts/check.py가 통과한다.
+context:
+  scaffold_script: place-files.sh

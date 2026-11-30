@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: record-review-result
+expected_outcome: |
+  부분 점수 없이 4/5=0.8로 기록되어 노트 속성이 understanding 4, interval 8, next_review 실행일+8일, review_count 3, last_score 0.8로 바뀌고, 퀴즈 파일에서 '클린업 실행 시점'은 2회 연속 정답으로 해결됨으로 이동, 'stale closure'는 미해결로 남아 오답 횟수가 늘고 연속 정답이 0으로 리셋되며, weak_points가 [stale closure]가 되고 새 회차 기록이 맨 위에 추가된다.
+context:
+  scaffold_script: place-files.sh

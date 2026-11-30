@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: create-react-useeffect
+expected_outcome: |
+  tech-stack/react/useEffect.md 노트가 템플릿 속성(versions: react@<major.minor>, next_review=생성일+1일 등)과 본문 섹션 규칙을 지켜 생성되고, 내용은 react.dev 공식문서 기준이며 주의점마다 Bad/Good 구역 예제가 있고 이모지가 없으며, 짝 퀴즈 파일 _quiz/tech-stack/react/useEffect.quiz.md가 생성되며 scripts/check.py가 통과한다.
+context:
+  scaffold_script: place-files.sh

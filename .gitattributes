@@ -1,0 +1,2 @@
+# 모든 OS에서 줄바꿈을 LF로 유지한다
+* text=auto eol=lf

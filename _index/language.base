@@ -1,0 +1,60 @@
+# 프로그래밍 언어 (language) 인덱스
+# categories 속성에 "language"가 들어 있는 노트를 전부 모음 (다른 폴더에 있는 노트 포함)
+filters:
+  and:
+    - 'list(note.categories).contains("language")'
+properties:
+  note.topic:
+    displayName: 소분류
+  note.categories:
+    displayName: 카테고리
+  note.understanding:
+    displayName: 이해도
+  note.status:
+    displayName: 상태
+  note.next_review:
+    displayName: 다음 복습
+  note.versions:
+    displayName: 기준 버전
+  note.review_count:
+    displayName: 복습 횟수
+views:
+  - type: table
+    name: 전체
+    groupBy:
+      property: note.topic
+      direction: ASC
+    order:
+      - file.name
+      - note.topic
+      - note.categories
+      - note.versions
+      - note.understanding
+      - note.status
+      - note.next_review
+  - type: table
+    name: 다른 카테고리에서 연결
+    filters:
+      and:
+        - '!file.inFolder("language")'
+    order:
+      - file.name
+      - note.topic
+      - note.categories
+      - note.versions
+      - note.understanding
+      - note.status
+      - note.next_review
+  - type: table
+    name: 복습 예정
+    filters:
+      and:
+        - 'note.next_review <= today()'
+    order:
+      - file.name
+      - note.topic
+      - note.categories
+      - note.versions
+      - note.understanding
+      - note.status
+      - note.next_review

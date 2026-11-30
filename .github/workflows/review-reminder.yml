@@ -1,0 +1,29 @@
+name: 복습 알림
+
+on:
+  schedule:
+    - cron: "7 18 * * *"   # UTC 18:07 = 한국 시간 다음 날 03:07. 예약 실행은 몇 시간 늦을 수 있고, 정시는 더 밀리기 쉽다
+  workflow_dispatch:        # Actions 화면에서 수동 실행
+    inputs:
+      test:
+        description: "연결 테스트 메시지만 보내기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read            # 레포를 읽기만 한다
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 레포 내려받기
+        uses: actions/checkout@v7
+
+      - name: 복습 대상 알림 보내기
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_FLAG: ${{ inputs.test && '--test' || '' }}
+        run: python3 scripts/notify.py $TEST_FLAG

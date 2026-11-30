@@ -1,0 +1,29 @@
+# 사용법은 레포의 README "도커로 실행"을 본다. 내 컴퓨터의 폴더는 하나도 연결하지 않는다.
+name: callimachus-bot
+
+services:
+  bot:
+    build: .
+    image: callimachus-bot
+    env_file: ${CALLIMACHUS_ENV_FILE:-${HOME}/.config/callimachus/docker.env}
+    volumes:
+      - data:/data          # 도커가 관리하는 볼륨 (레포 복제본, 진행 상태)
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 2g
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "3"
+
+volumes:
+  data:

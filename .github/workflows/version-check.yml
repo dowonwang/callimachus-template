@@ -1,0 +1,29 @@
+name: 버전 점검
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"     # UTC 월요일 00:00 = 한국 시간 월요일 09:00
+  workflow_dispatch:         # Actions 화면에서 수동 실행
+    inputs:
+      always:
+        description: "변경이 없어도 결과 보내기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read             # 레포를 읽기만 한다
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 레포 내려받기
+        uses: actions/checkout@v7
+
+      - name: 버전 비교 후 알림 보내기
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALWAYS_FLAG: ${{ inputs.always && '--always' || '' }}
+        run: python3 scripts/check_versions.py --notify $ALWAYS_FLAG

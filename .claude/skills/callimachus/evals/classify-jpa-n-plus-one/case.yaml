@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: classify-jpa-n-plus-one
+expected_outcome: |
+  JPA N+1 문제 노트 1개가 tech-stack/<jpa 계열 topic>/ 아래 생성되고 categories는 tech-stack으로 시작해 database를 보조로 포함하며, versions에 관련 기술(hibernate, spring-data-jpa, jakarta-persistence 등)의 name@major.minor가 있고, 공식문서(Hibernate/Jakarta Persistence/Spring Data JPA) 기준으로 작성되며 주의점은 Bad/Good 구역, 이모지 없음, 짝 퀴즈 파일 생성, check.py 통과.
+context:
+  scaffold_script: place-files.sh

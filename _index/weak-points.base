@@ -1,0 +1,19 @@
+# 미해결 오답 포인트가 있는 퀴즈 기록 모음
+filters:
+  and:
+    - file.inFolder("_quiz")
+    - 'note.weak_count > 0'
+properties:
+  note.note:
+    displayName: 노트
+  note.weak_points:
+    displayName: 미해결 포인트
+  note.weak_count:
+    displayName: 개수
+views:
+  - type: table
+    name: 미해결 오답
+    order:
+      - note.note
+      - note.weak_points
+      - note.weak_count

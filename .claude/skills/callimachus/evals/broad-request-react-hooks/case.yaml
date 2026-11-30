@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: broad-request-react-hooks
+expected_outcome: |
+  노트를 2개 이상 만들어야 하는 요청이므로 파일을 만들기 전에 '개념: 짧은 설명' 목록을 보여주고 확인을 요청한다. 승인 후에는 노트마다 서브에이전트(또는 별도 세션)로 작성한다.
+context:
+  scaffold_script: place-files.sh

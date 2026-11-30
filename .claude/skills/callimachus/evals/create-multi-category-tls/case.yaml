@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: create-multi-category-tls
+expected_outcome: |
+  network 카테고리를 주 카테고리로, security를 보조 카테고리로 한 TLS 핸드셰이크 노트 1개가 network/<topic>/ 아래 생성되고, 이론 노트이므로 versions는 비어 있으며, RFC(8446 등)·MDN을 공식 출처로 쓰고, 짝 퀴즈 파일이 생성되며 scripts/check.py가 통과한다.
+context:
+  scaffold_script: place-files.sh
