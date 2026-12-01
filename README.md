@@ -13,6 +13,7 @@
 - [태블릿·스마트폰](#태블릿스마트폰)
 - [사용법](#사용법)
 - [텔레그램](#텔레그램): 봇 만들기, 알림, 복습 봇, 도커, 나만 쓰기
+- [템플릿 업데이트 받기](#템플릿-업데이트-받기)
 - [스크립트](#스크립트)
 - [확인한 환경](#확인한-환경)
 
@@ -211,6 +212,25 @@ python3 scripts/bot.py
 - 설정한 chat_id의 개인 대화만 처리하고, 나머지에는 응답하지 않는다.
 - `/` 메뉴를 내 대화에만 등록한다.
 - 시작할 때 그룹 초대를 막고([setMySettings](https://core.telegram.org/bots/api#setmysettings)), 설명([setMyDescription](https://core.telegram.org/bots/api#setmydescription))과 짧은 소개([setMyShortDescription](https://core.telegram.org/bots/api#setmyshortdescription))를 비운다. 그룹 초대를 막지 못하면 로그에 알린다. 그때는 BotFather에서 `/setjoingroups` → `Disable`로 바꾼다.
+
+## 템플릿 업데이트 받기
+
+이 템플릿은 시작점만 제공한다. 이후 개선된 내용이 필요하면 git으로 직접 합친다.
+
+```bash
+git remote add template https://github.com/dowonwang/callimachus-template.git
+```
+
+```bash
+git fetch template
+```
+
+```bash
+git merge --allow-unrelated-histories template/main
+```
+
+- "Use this template"으로 만든 저장소는 템플릿과 이력이 이어져 있지 않아 처음 한 번은 `--allow-unrelated-histories`가 필요하다. 이때 템플릿이 바꾼 파일은 직접 고치지 않았어도 충돌로 표시될 수 있다. 다음부터는 `git merge template/main`만 쓴다.
+- 합친 뒤 `python3 scripts/selftest.py`로 확인하고 올린다. 도커 봇을 쓰면 다시 시작한다.
 
 ## 스크립트
 
