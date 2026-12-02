@@ -102,7 +102,12 @@ Android 스마트폰에서 확인한 방법이다. iOS·iPadOS는 미검증이�
 
 ## 텔레그램
 
-알림만 쓸 수도 있고, 봇을 실행해 텔레그램에서 복습할 수도 있다.
+텔레그램 기능은 두 가지이며 따로 쓸 수 있다. 봇 만들기는 둘 다 필요하다.
+
+| 기능 | 어디서 실행되나 | 설정 |
+|---|---|---|
+| [알림](#알림) | GitHub Actions (내 컴퓨터가 꺼져 있어도 된다) | 토큰을 GitHub Secrets에 등록 |
+| [복습 봇](#복습-봇) | 내 컴퓨터 (도커 또는 직접 실행) | 토큰을 내 컴퓨터에 입력. GitHub Secrets는 쓰지 않는다 |
 
 ### 봇 만들기
 
@@ -113,12 +118,14 @@ Android 스마트폰에서 확인한 방법이다. iOS·iPadOS는 미검증이�
 python3 scripts/telegram_chat_id.py
 ```
 
-3. 내 GitHub 저장소의 Settings → Secrets and variables → Actions에 `TELEGRAM_BOT_TOKEN`과 `TELEGRAM_CHAT_ID`를 등록한다.
-4. Actions 탭에서 "복습 알림"을 `test`를 켜고 실행해 메시지가 오는지 확인한다.
-
-**토큰은 터미널과 GitHub Secrets에만 입력한다.** 채팅이나 파일에 적지 않는다. 유출됐거나 잃어버렸으면 BotFather의 `/token`으로 새로 발급하고 Secrets도 바꾼다.
+**토큰은 터미널, GitHub Secrets, 봇 설정 파일에만 입력한다.** 채팅이나 노트에 적지 않는다. 유출됐거나 잃어버렸으면 BotFather의 `/token`으로 새로 발급하고, 등록해 둔 곳(GitHub Secrets, 봇 설정 파일)을 모두 바꾼다.
 
 ### 알림
+
+GitHub Actions가 예약 시각에 보낸다. 복습 봇을 쓰지 않아도 된다.
+
+1. 내 GitHub 저장소의 Settings → Secrets and variables → Actions에 `TELEGRAM_BOT_TOKEN`과 `TELEGRAM_CHAT_ID`를 등록한다.
+2. Actions 탭에서 "복습 알림"을 `test`를 켜고 실행해 메시지가 오는지 확인한다.
 
 | 알림 | 기본 예약 시각 (KST) | 워크플로우 | 보낼 것이 없으면 |
 |---|---|---|---|
@@ -129,10 +136,11 @@ python3 scripts/telegram_chat_id.py
 
 - 시각은 워크플로우 파일의 `cron`(UTC)을 고쳐 바꾼다.
 - 공개 저장소는 60일 동안 활동이 없으면 예약 실행이 자동으로 꺼진다.
+- 알림을 쓰지 않으면 Actions 탭에서 두 워크플로우를 Disable한다. Secrets 없이 켜 두면 보낼 것이 있는 날마다 실패로 표시된다.
 
 ### 복습 봇
 
-봇이 실행되는 동안 텔레그램에서 퀴즈를 풀 수 있다.
+봇이 실행되는 동안 텔레그램에서 퀴즈를 풀 수 있다. 내 컴퓨터에서 실행하며 GitHub Actions와 Secrets는 쓰지 않는다. 토큰은 아래 실행 방법에서 따로 입력한다.
 
 - 명령: `복습 시작`, `오답노트`, `상태`, `중단`. 입력창의 `/` 메뉴에서도 고를 수 있다.
 - 객관식은 버튼, 주관식은 답장으로 푼다.
