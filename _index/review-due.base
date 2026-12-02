@@ -1,7 +1,6 @@
-# 오늘까지 복습해야 하는 노트 (전체 카테고리)
 filters:
   and:
-    - 'note.next_review <= today()'
+    - note.next_review <= today()
     - '!file.inFolder("_templates")'
 properties:
   note.topic:
@@ -22,26 +21,26 @@ views:
   - type: table
     name: 복습 예정
     groupBy:
-      property: note.status
+      property: status
       direction: ASC
     order:
       - file.name
-      - note.topic
-      - note.categories
-      - note.versions
-      - note.understanding
-      - note.status
-      - note.next_review
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review
   - type: table
     name: 이번 주 예정
     filters:
       and:
-        - 'note.next_review <= today() + "7d"'
+        - note.next_review <= today() + "7d"
     order:
       - file.name
-      - note.topic
-      - note.categories
-      - note.versions
-      - note.understanding
-      - note.status
-      - note.next_review
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review

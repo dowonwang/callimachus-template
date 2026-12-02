@@ -1,8 +1,6 @@
-# 인프라·DevOps (infra) 인덱스
-# categories 속성에 "infra"가 들어 있는 노트를 전부 모음 (다른 폴더에 있는 노트 포함)
 filters:
   and:
-    - 'list(note.categories).contains("infra")'
+    - list(note.categories).contains("infra")
 properties:
   note.topic:
     displayName: 소분류
@@ -22,16 +20,16 @@ views:
   - type: table
     name: 전체
     groupBy:
-      property: note.topic
+      property: topic
       direction: ASC
     order:
       - file.name
-      - note.topic
-      - note.categories
-      - note.versions
-      - note.understanding
-      - note.status
-      - note.next_review
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review
   - type: table
     name: 다른 카테고리에서 연결
     filters:
@@ -39,22 +37,22 @@ views:
         - '!file.inFolder("infra")'
     order:
       - file.name
-      - note.topic
-      - note.categories
-      - note.versions
-      - note.understanding
-      - note.status
-      - note.next_review
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review
   - type: table
     name: 복습 예정
     filters:
       and:
-        - 'note.next_review <= today()'
+        - note.next_review <= today()
     order:
       - file.name
-      - note.topic
-      - note.categories
-      - note.versions
-      - note.understanding
-      - note.status
-      - note.next_review
+      - topic
+      - categories
+      - versions
+      - understanding
+      - status
+      - next_review

@@ -1,8 +1,7 @@
-# 미해결 오답 포인트가 있는 퀴즈 기록 모음
 filters:
   and:
     - file.inFolder("_quiz")
-    - 'note.weak_count > 0'
+    - note.weak_count > 0
 properties:
   note.note:
     displayName: 노트
@@ -15,5 +14,5 @@ views:
     name: 미해결 오답
     order:
       - note.note
-      - note.weak_points
-      - note.weak_count
+      - weak_points
+      - weak_count
